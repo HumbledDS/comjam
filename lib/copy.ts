@@ -106,7 +106,9 @@ export const about = {
    d'un coup (badges, prix barrés, pastille nav).
 ============================================================ */
 export const promo = {
-  active: true,
+  // Promo terminée le 8 novembre : repasser à true (et mettre à jour les
+  // libellés) pour relancer une offre.
+  active: false,
   label: "-50%",
   untilLabel: "jusqu'au 8 novembre",
   untilShort: "jusqu'au 8 nov",
