@@ -58,9 +58,9 @@ function VortexItem({
   // chaque etage reste garni meme quand les items desktopOnly (en fin de
   // liste) sont caches sur mobile.
   const level = index % LEVELS;
-  // Position sur la toile (svh) : base large a 160, sommet a 60, avec un
+  // Position sur la toile (svh) : base large a 185, sommet a 60, avec un
   // decalage regulier par index pour disperser les images d'un meme etage.
-  const top = 160 - level * 20 + ((index % 3) - 1) * 5;
+  const top = 185 - level * 25 + ((index % 3) - 1) * 5;
   const radius = 28 - level * 3 + (index % 2) * 2; // vw : cone resserre vers le haut
 
   const depth = (a: number) =>
@@ -98,7 +98,7 @@ function VortexItem({
           {/* Couche 3 : le tourbillon (x, echelle, opacite de profondeur). */}
           <motion.figure
             style={{ x, scale, opacity }}
-            className="relative w-[min(clamp(84px,16vw,200px),14svh)] aspect-[3/4] overflow-hidden shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)] bg-blue"
+            className="relative w-[min(clamp(96px,18vw,240px),18svh)] aspect-[3/4] overflow-hidden shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)] bg-blue"
           >
           {item.video ? (
             <video
@@ -154,7 +154,7 @@ function ChristmasTree() {
     <motion.svg
       aria-hidden
       viewBox="0 0 200 600"
-      className="absolute left-1/2 -translate-x-1/2 top-[34svh] h-[165svh] w-auto pointer-events-none"
+      className="absolute left-1/2 -translate-x-1/2 top-[34svh] h-[190svh] w-auto pointer-events-none"
       style={{ zIndex: 20 }}
       fill="none"
       stroke="rgba(245,239,228,0.55)"
@@ -277,9 +277,10 @@ export function MediaVortex({
     target: trackRef,
     offset: ["start start", "end end"],
   });
-  // La toile (200svh) glisse vers le haut a mi-vitesse du scroll : la page
-  // descend en continu le long du sapin, sans jamais se figer.
-  const canvasY = useTransform(scrollYProgress, (p) => `${(-p * 50).toFixed(2)}%`);
+  // La toile (230svh) glisse vers le haut doucement (environ 0,43 fois la
+  // vitesse du scroll) : la page descend en continu le long du sapin, sans
+  // jamais se figer. -56,52% = (230 - 100) / 230.
+  const canvasY = useTransform(scrollYProgress, (p) => `${(-p * 56.52).toFixed(2)}%`);
 
   // Rotation : croisiere lente en continu, acceleree par la vitesse du
   // scroll (lissee par un ressort pour des relances douces).
@@ -333,11 +334,11 @@ export function MediaVortex({
   }
 
   return (
-    <section id={id} ref={trackRef} className="relative bg-blue-deep" style={{ height: "300svh" }}>
+    <section id={id} ref={trackRef} className="relative bg-blue-deep" style={{ height: "400svh" }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* La toile haute : titre, sapin et medias y vivent ensemble (meme
             stacking context) et glissent d'un bloc pendant le scroll. */}
-        <motion.div className="absolute inset-x-0 top-0 h-[200svh]" style={{ y: canvasY }}>
+        <motion.div className="absolute inset-x-0 top-0 h-[230svh]" style={{ y: canvasY }}>
           {/* Titre en haut de la toile, hors de la zone des images */}
           <div
             className="absolute top-0 inset-x-0 z-50 pt-[96px] pb-5 text-center pointer-events-none"
