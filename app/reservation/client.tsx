@@ -9,6 +9,7 @@ import {
   useMotionValue,
   useReducedMotion,
   useSpring,
+  useTransform,
 } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -110,6 +111,9 @@ export function ReservationClient({ packs }: { packs: readonly Pack[] }) {
   const my = useMotionValue(0);
   const px = useSpring(mx, { stiffness: 260, damping: 26 });
   const py = useSpring(my, { stiffness: 260, damping: 26 });
+  // Decalage : la photo flotte au-dessus et a droite du curseur.
+  const previewX = useTransform(px, (v) => v + 14);
+  const previewY = useTransform(py, (v) => v - 258);
   const preview = hovered && fine && !reduce ? hovered : null;
 
   return (
@@ -138,7 +142,14 @@ export function ReservationClient({ packs }: { packs: readonly Pack[] }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelected(p.id)}
-                onMouseEnter={() => setHovered(p.id)}
+                onMouseEnter={(e) => {
+                  setHovered(p.id);
+                  const r = listRef.current?.getBoundingClientRect();
+                  if (r) {
+                    mx.jump(e.clientX - r.left);
+                    my.jump(e.clientY - r.top);
+                  }
+                }}
                 className={`group relative block w-full text-left border-t border-beige-mid last:border-b overflow-hidden focus-visible:outline-2 focus-visible:outline-blue transition-colors ${
                   active ? "bg-blue" : "bg-transparent"
                 }`}
@@ -199,7 +210,7 @@ export function ReservationClient({ packs }: { packs: readonly Pack[] }) {
                 exit={{ opacity: 0, scale: 0.9, rotate: 6 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute top-0 left-0 z-20 w-[180px] aspect-[3/4] pointer-events-none overflow-hidden shadow-[0_30px_60px_-20px_rgba(13,32,53,0.55)]"
-                style={{ x: px, y: py, translateX: "4%", translateY: "-108%" }}
+                style={{ x: previewX, y: previewY }}
               >
                 <Image
                   src={packSamples[preview][0].thumb}
