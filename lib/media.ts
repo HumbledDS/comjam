@@ -89,3 +89,14 @@ export const packSamples: Record<string, ReturnType<typeof photo>[]> = {
   duo: [photo(30), photo(22), photo(20)],           // deux personnes, complicite
   "reel-video": [photo(13), photo(21), photo(18)],  // moods video, lumiere travaillee
 };
+
+/**
+ * La table d'artiste de chaque pack : une poignee de tirages jetes en vrac
+ * sur la page de reservation (les 3 premiers reprennent packSamples).
+ */
+export const packTable: Record<string, ReturnType<typeof photo>[]> = {
+  flash: [photo(17), photo(9), photo(19), photo(21), photo(27), photo(7), photo(18), photo(1), photo(28)],
+  signature: [photo(11), photo(23), photo(8), photo(27), photo(18), photo(29), photo(21), photo(28), photo(12)],
+  duo: [photo(30), photo(22), photo(20), photo(25), photo(24), photo(26), photo(29), photo(10), photo(3)],
+  "reel-video": [photo(13), photo(21), photo(18), photo(28), photo(8), photo(23), photo(5), photo(7), photo(11)],
+};
