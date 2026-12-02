@@ -48,16 +48,18 @@ function VortexItem({
   index,
   count,
   angle,
+  progress,
 }: {
   item: VortexMedia;
   index: number;
   count: number;
   angle: MotionValue<number>;
+  progress: MotionValue<number>;
 }) {
   const baseAngle = index * GOLDEN_ANGLE;
   // Etage 0 (bas, large) -> 5 (sommet, serre) : le cone du sapin.
   const level = Math.min(Math.floor((index * LEVELS) / count), LEVELS - 1);
-  const levelY = 32 - level * 9.6; // vh : +32 (bas) -> -16 (haut)
+  const levelY = 28 - level * 9; // vh : +28 (bas) -> -17 (haut)
   const radius = 28 - level * 3; // vw : 28 (bas) -> 13 (haut), cone resserre
 
   const depth = (a: number) =>
@@ -72,12 +74,16 @@ function VortexItem({
   const scale = useTransform(angle, (a) => Math.round((0.52 + depth(a) * 0.48) * 10000) / 10000);
   const opacity = useTransform(angle, (a) => Math.round((0.4 + depth(a) * 0.6) * 10000) / 10000);
   const zIndex = useTransform(angle, (a) => Math.round(depth(a) * 40));
+  // Etage + derive au scroll, replies dans la meme couche : un transform
+  // sur un conteneur parent creerait un stacking context qui isolerait les
+  // zIndex des items de celui du sapin.
+  const y = useTransform(progress, (p) => `${(levelY - 3 + p * 11).toFixed(2)}vh`);
 
   return (
-    // Couche 1 : l'etage (y fixe) et la profondeur (zIndex) entre items.
+    // Couche 1 : l'etage (y + derive) et la profondeur (zIndex) entre items.
     <motion.div
       className={`absolute ${item.desktopOnly ? "hidden sm:block" : ""}`}
-      style={{ y: `${levelY}vh`, zIndex }}
+      style={{ y, zIndex }}
     >
       {/* Couche 2 : eclosion a l'entree en vue, sans toucher a l'etage. */}
       <motion.div
@@ -145,7 +151,7 @@ function ChristmasTree() {
     <motion.svg
       aria-hidden
       viewBox="0 0 200 600"
-      className="absolute left-1/2 -translate-x-1/2 bottom-0 h-[72vh] sm:h-[88vh] w-auto pointer-events-none"
+      className="absolute left-1/2 -translate-x-1/2 bottom-[2vh] h-[66vh] sm:h-[72vh] w-auto pointer-events-none"
       style={{ zIndex: 20 }}
       fill="none"
       stroke="rgba(245,239,228,0.55)"
@@ -280,9 +286,6 @@ export function MediaVortex({
     angle.set(angle.get() + (speed * delta) / 1000);
   });
 
-  // Les images suivent le scroll : tout le cone derive doucement vers le
-  // bas pendant la traversee du rail.
-  const driftY = useTransform(scrollYProgress, [0, 1], ["-3vh", "12vh"]);
 
   // Accessibilite / preference de mouvement : grille statique, pas de rail.
   if (reduce) {
@@ -352,10 +355,7 @@ export function MediaVortex({
         <ChristmasTree />
 
         {/* Le tourbillon en cone, sous la bande de texte */}
-        <motion.div
-          className="absolute inset-0 flex items-center justify-center"
-          style={{ top: "16vh", y: driftY }}
-        >
+        <div className="absolute inset-0 flex items-center justify-center" style={{ top: "16vh" }}>
           {mounted &&
             media.map((m, i) => (
               <VortexItem
@@ -364,9 +364,10 @@ export function MediaVortex({
                 index={i}
                 count={media.length}
                 angle={angle}
+                progress={scrollYProgress}
               />
             ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

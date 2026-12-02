@@ -25,7 +25,7 @@ const ApplyButton = ({
   contentTrip.editionOver ? (
     <span
       aria-disabled
-      className={`${className} opacity-50 cursor-default pointer-events-none select-none`}
+      className={`${className} no-shine opacity-50 cursor-default pointer-events-none select-none`}
     >
       <span className="line-through">{label}</span> · Candidatures closes
     </span>

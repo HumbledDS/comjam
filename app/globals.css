@@ -192,6 +192,9 @@ ul { list-style: none; padding-left: 0; }
 }
 .coconut-blink { animation: coconut-blink 2.4s ease-in-out infinite; }
 
+/* Pas de reflet sur un bouton desactive. */
+.no-shine::after { display: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   .btn::after,
   .btn-shine::after { display: none; }

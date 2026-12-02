@@ -37,24 +37,25 @@ export function LanzaroteCoconut() {
         title="Retour d'expérience Lanzarote"
         className="group block relative p-4"
       >
-        {/* Anneau au contour brillant */}
-        <motion.span
-          aria-hidden
-          className="absolute inset-0 rounded-full border-2 border-[#2ECC71]/60"
-          animate={
-            reduce
-              ? undefined
-              : {
-                  boxShadow: [
-                    "0 0 12px 2px rgba(46,204,113,0.35), inset 0 0 10px rgba(46,204,113,0.2)",
-                    "0 0 32px 9px rgba(46,204,113,0.8), inset 0 0 20px rgba(46,204,113,0.45)",
-                    "0 0 12px 2px rgba(46,204,113,0.35), inset 0 0 10px rgba(46,204,113,0.2)",
-                  ],
-                  scale: [1, 1.05, 1],
-                }
-          }
-          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-        />
+        <div className="relative">
+          {/* Anneau au contour brillant, cale sur le cocotier seul */}
+          <motion.span
+            aria-hidden
+            className="absolute -inset-2 rounded-full border-2 border-[#2ECC71]/60"
+            animate={
+              reduce
+                ? undefined
+                : {
+                    boxShadow: [
+                      "0 0 12px 2px rgba(46,204,113,0.35), inset 0 0 10px rgba(46,204,113,0.2)",
+                      "0 0 32px 9px rgba(46,204,113,0.8), inset 0 0 20px rgba(46,204,113,0.45)",
+                      "0 0 12px 2px rgba(46,204,113,0.35), inset 0 0 10px rgba(46,204,113,0.2)",
+                    ],
+                    scale: [1, 1.05, 1],
+                  }
+            }
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+          />
         <svg
           viewBox="0 0 200 360"
           className="coconut-blink relative h-[124px] sm:h-[160px] w-auto"
@@ -101,6 +102,7 @@ export function LanzaroteCoconut() {
             />
           ))}
         </svg>
+        </div>
         {/* Libelle au survol */}
         <span className="block mt-2 text-center text-[9px] font-medium tracking-[2px] uppercase text-beige opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           Retour d&apos;expérience
