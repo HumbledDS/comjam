@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { packs, contentTrip } from "@/lib/copy";
 import { Reveal } from "@/components/ui/Reveal";
 import { Label } from "@/components/ui/Label";
-import { ReservationClient } from "./client";
+import { FloatingShots, ReservationClient } from "./client";
 
 export const metadata: Metadata = {
   title: "Réserver un shooting · Com'Jam",
@@ -17,15 +17,17 @@ export default function ReservationPage() {
   return (
     <>
       <section
-        className="bg-beige pt-[160px]"
+        className="bg-beige pt-[160px] relative overflow-hidden"
         style={{
           paddingLeft: "var(--pad)",
           paddingRight: "var(--pad)",
-          paddingBottom: "var(--gap)",
+          paddingBottom: "calc(var(--gap) * 0.6)",
         }}
       >
+        {/* Photos qui flottent autour du titre (desktop) */}
+        <FloatingShots />
         <Reveal>
-          <div className="max-w-3xl">
+          <div className="max-w-3xl relative">
             <Label>Réservation</Label>
             <h1
               className="display mt-5 mb-6"
@@ -40,7 +42,50 @@ export default function ReservationPage() {
             </p>
           </div>
         </Reveal>
+      </section>
 
+      {/* Bandeau géant : les noms des packs en lettres creuses qui défilent */}
+      <div className="bg-beige overflow-hidden py-2" aria-hidden>
+        <div
+          data-marquee
+          className="flex items-baseline gap-10 select-none"
+          style={{
+            width: "max-content",
+            willChange: "transform",
+            animationName: "scroll-left",
+            animationDuration: "40s",
+            animationTimingFunction: "linear",
+            animationIterationCount: "infinite",
+          }}
+        >
+          {[0, 1].map((half) => (
+            <span key={half} className="flex items-baseline gap-10 pr-10">
+              {["Flash", "Signature", "Duo", "Réel+"].map((n) => (
+                <span
+                  key={n}
+                  className="display whitespace-nowrap leading-none"
+                  style={{
+                    fontSize: "clamp(64px, 11vw, 150px)",
+                    color: "transparent",
+                    WebkitTextStroke: "1.5px rgba(27,58,92,0.5)",
+                  }}
+                >
+                  {n}
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section
+        className="bg-beige"
+        style={{
+          paddingLeft: "var(--pad)",
+          paddingRight: "var(--pad)",
+          paddingBottom: "var(--gap)",
+        }}
+      >
         <Suspense fallback={<div className="h-[400px] mt-14" />}>
           <ReservationClient packs={packs} />
         </Suspense>
