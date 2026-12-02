@@ -98,7 +98,7 @@ function VortexItem({
           {/* Couche 3 : le tourbillon (x, echelle, opacite de profondeur). */}
           <motion.figure
             style={{ x, scale, opacity }}
-            className="relative w-[min(clamp(96px,18vw,240px),18svh)] aspect-[3/4] overflow-hidden shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)] bg-blue"
+            className="relative w-[min(clamp(115px,21.6vw,288px),21.6svh)] aspect-[3/4] overflow-hidden shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)] bg-blue"
           >
           {item.video ? (
             <video

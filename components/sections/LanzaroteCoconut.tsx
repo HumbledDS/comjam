@@ -103,6 +103,15 @@ export function LanzaroteCoconut() {
             />
           ))}
         </svg>
+        {/* Invitation au clic, dans le cercle : blanc, reflet scintillant
+            (title-shimmer) et halo brillant */}
+        <span
+          aria-hidden
+          className="title-shimmer absolute left-1/2 -translate-x-1/2 bottom-[7%] text-[7px] sm:text-[9px] font-bold tracking-[1px] sm:tracking-[1.5px] uppercase whitespace-nowrap"
+          style={{ filter: "drop-shadow(0 0 5px rgba(255,255,255,0.8)) drop-shadow(0 1px 3px rgba(13,32,53,0.7))" }}
+        >
+          Clique ici
+        </span>
         </div>
         {/* Libelle au survol */}
         <span className="block mt-2 text-center text-[9px] font-medium tracking-[2px] uppercase text-beige opacity-0 group-hover:opacity-100 transition-opacity duration-300">
