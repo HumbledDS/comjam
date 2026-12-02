@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/Label";
 import { CTA } from "@/components/sections/CTA";
 import { Pattern } from "@/components/brand/Pattern";
 import { MediaVortex, type VortexMedia } from "@/components/sections/MediaVortex";
+import { EditionStory, type StoryStep } from "@/components/sections/EditionStory";
 
 /**
  * Gabarit partage des pages d'edition (Amsterdam, Lanzarote).
@@ -40,9 +41,18 @@ const upcoming = [
 export function EditionExperience({
   eyebrow,
   vortexDesc,
+  storyEyebrow,
+  storyIntro,
+  story,
+  showUpcoming = true,
 }: {
   eyebrow: string;
   vortexDesc?: string;
+  storyEyebrow: string;
+  storyIntro?: string;
+  story: StoryStep[];
+  /** La page Lanzarote masque la carte "A venir" qui pointerait vers elle-meme. */
+  showUpcoming?: boolean;
 }) {
   return (
     <>
@@ -88,7 +98,20 @@ export function EditionExperience({
         </Reveal>
       </section>
 
+      {/* ============ LE DÉROULÉ DE L'ÉVÉNEMENT ============ */}
+      <EditionStory
+        eyebrow={storyEyebrow}
+        title={
+          <>
+            Le <em>déroulé.</em>
+          </>
+        }
+        intro={storyIntro}
+        steps={story}
+      />
+
       {/* ============ RETOURS À VENIR ============ */}
+      {showUpcoming && (
       <section
         className="bg-beige border-t border-beige-mid"
         style={{
@@ -139,6 +162,7 @@ export function EditionExperience({
           ))}
         </div>
       </section>
+      )}
 
       <CTA
         eyebrow="Et vous ?"
