@@ -1,8 +1,12 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Pack, promo } from "@/lib/copy";
+import { packSamples } from "@/lib/media";
 import { PackSelector } from "@/components/booking/PackSelector";
 
 /**
@@ -91,6 +95,48 @@ export function ReservationClient({ packs }: { packs: readonly Pack[] }) {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {/* Apercu du travail propose pour ce pack */}
+          {packSamples[pack.id] && (
+            <div className="pt-6 mt-6 border-t border-beige-mid">
+              <div className="flex items-end justify-between gap-4 mb-4">
+                <div className="text-[10px] font-medium tracking-[3px] uppercase text-blue-light">
+                  Un aperçu du travail
+                </div>
+                <Link
+                  href="/experiences"
+                  className="text-[10px] font-medium tracking-[2px] uppercase text-blue hover:text-blue-light transition-colors whitespace-nowrap"
+                >
+                  Voir plus →
+                </Link>
+              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={pack.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="grid grid-cols-3 gap-3"
+                >
+                  {packSamples[pack.id].map((ph) => (
+                    <div
+                      key={ph.src}
+                      className="relative aspect-[3/4] overflow-hidden bg-beige-dark group"
+                    >
+                      <Image
+                        src={ph.thumb}
+                        alt={`Exemple de shooting, pack ${pack.name}`}
+                        fill
+                        sizes="(max-width: 1024px) 30vw, 220px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
             </div>
           )}
         </div>

@@ -78,3 +78,14 @@ export const media = {
     photo(9),   // beige suit Paris corner
   ] as const,
 };
+
+/**
+ * Apercus du travail par pack, affiches sur la page de reservation pour
+ * montrer concretement ce que chaque formule produit.
+ */
+export const packSamples: Record<string, ReturnType<typeof photo>[]> = {
+  flash: [photo(17), photo(9), photo(19)],          // candides, lifestyle urbain
+  signature: [photo(11), photo(23), photo(8)],      // editorial complet, lieux forts
+  duo: [photo(30), photo(22), photo(20)],           // deux personnes, complicite
+  "reel-video": [photo(13), photo(21), photo(18)],  // moods video, lumiere travaillee
+};
