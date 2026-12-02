@@ -14,13 +14,13 @@ export function LanzaroteCoconut() {
 
   const sparkles: Array<[number, number, number, number]> = [
     // x, y, taille, delai
-    [42, 112, 7, 0],
-    [168, 92, 6, 0.5],
-    [152, 250, 7, 1],
-    [28, 212, 5, 1.5],
-    [180, 178, 5, 0.8],
-    [100, 54, 8, 0.2],
-    [58, 302, 6, 1.9],
+    [42, 112, 11, 0],
+    [168, 92, 9, 0.5],
+    [152, 250, 11, 1],
+    [28, 212, 8, 1.5],
+    [180, 178, 8, 0.8],
+    [100, 54, 13, 0.2],
+    [58, 302, 10, 1.9],
   ];
 
   return (
@@ -38,18 +38,19 @@ export function LanzaroteCoconut() {
         className="group block relative p-4"
       >
         <div className="relative">
-          {/* Anneau au contour brillant, cale sur le cocotier seul */}
+          {/* Anneau au contour brillant : halo flou a l'exterieur seulement,
+              l'interieur reste net */}
           <motion.span
             aria-hidden
-            className="absolute -inset-2 rounded-full border-2 border-[#2ECC71]/60"
+            className="absolute -inset-2 rounded-full border-[3px] border-[#2ECC71]/80"
             animate={
               reduce
                 ? undefined
                 : {
                     boxShadow: [
-                      "0 0 12px 2px rgba(46,204,113,0.35), inset 0 0 10px rgba(46,204,113,0.2)",
-                      "0 0 32px 9px rgba(46,204,113,0.8), inset 0 0 20px rgba(46,204,113,0.45)",
-                      "0 0 12px 2px rgba(46,204,113,0.35), inset 0 0 10px rgba(46,204,113,0.2)",
+                      "0 0 14px 4px rgba(46,204,113,0.4)",
+                      "0 0 42px 14px rgba(46,204,113,0.85)",
+                      "0 0 14px 4px rgba(46,204,113,0.4)",
                     ],
                     scale: [1, 1.05, 1],
                   }
@@ -65,15 +66,15 @@ export function LanzaroteCoconut() {
           aria-hidden
         >
           {/* Tronc */}
-          <g strokeWidth="6">
+          <g strokeWidth="8">
             <path d="M 92 350 C 88 292 98 242 97 198" />
             <path d="M 114 350 C 114 292 106 242 104 198" />
-            <path d="M 93 320 Q 101 315 110 320" strokeWidth="3.5" />
-            <path d="M 94 285 Q 102 280 109 285" strokeWidth="3.5" />
-            <path d="M 95 250 Q 102 245 108 250" strokeWidth="3.5" />
+            <path d="M 93 320 Q 101 315 110 320" strokeWidth="4.5" />
+            <path d="M 94 285 Q 102 280 109 285" strokeWidth="4.5" />
+            <path d="M 95 250 Q 102 245 108 250" strokeWidth="4.5" />
           </g>
           {/* Palmes */}
-          <g strokeWidth="6">
+          <g strokeWidth="8">
             <path d="M 100 190 Q 152 152 188 186" />
             <path d="M 100 190 Q 152 186 176 232" />
             <path d="M 100 190 Q 48 152 12 186" />
@@ -83,7 +84,7 @@ export function LanzaroteCoconut() {
             <path d="M 100 190 Q 102 112 116 96" />
           </g>
           {/* Noix de coco */}
-          <g strokeWidth="4.5">
+          <g strokeWidth="5.5">
             <circle cx="91" cy="203" r="7" />
             <circle cx="109" cy="205" r="7" />
             <circle cx="100" cy="215" r="6" />
@@ -96,8 +97,8 @@ export function LanzaroteCoconut() {
               fill="#FFC93C"
               stroke="none"
               initial={{ opacity: 0 }}
-              animate={reduce ? { opacity: 0.8 } : { opacity: [0.1, 1, 0.1], scale: [0.7, 1.2, 0.7] }}
-              transition={{ duration: 1.7, delay: 1.3 + delay, repeat: reduce ? 0 : Infinity, ease: "easeInOut" }}
+              animate={reduce ? { opacity: 0.8 } : { opacity: [0.05, 1, 0.05], scale: [0.5, 1.35, 0.5] }}
+              transition={{ duration: 1.05, delay: 1.3 + delay, repeat: reduce ? 0 : Infinity, ease: "easeInOut" }}
               style={{ transformOrigin: `${x}px ${y}px` }}
             />
           ))}

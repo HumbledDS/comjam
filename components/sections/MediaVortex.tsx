@@ -17,14 +17,15 @@ import { Label } from "@/components/ui/Label";
 
 /**
  * Sapin de vie en tourbillon, theme Noel : sur fond bleu nuit, les medias
- * tournent en cone autour d'un sapin dessine au trait (guirlandes, lumieres
- * qui scintillent, etoile doree). Six etages : larges en bas, serres au
- * sommet, selon l'angle d'or de la phyllotaxie.
+ * tournent en cone autour d'un grand sapin dessine au trait (guirlandes,
+ * lumieres qui scintillent, etoile doree). Six etages : larges en bas,
+ * serres au sommet, selon l'angle d'or de la phyllotaxie.
  *
- * Tout est visible des l'arrivee (eclosion temporelle a l'entree en vue,
- * pas besoin de scroller pour l'apercu). La rotation tourne d'elle-meme et
- * s'accelere avec la vitesse du scroll. Le texte vit dans une bande haute,
- * hors de la zone des images.
+ * Le tout vit sur une toile haute (200svh) qui glisse lentement vers le
+ * haut pendant le scroll : la page descend en continu le long du sapin,
+ * elle ne se fige jamais. Le titre est embarque en haut de la toile et
+ * s'eloigne avec elle. La rotation tourne d'elle-meme et s'accelere avec
+ * la vitesse du scroll.
  *
  * Avec prefers-reduced-motion : une grille statique, sans rail geant.
  */
@@ -46,21 +47,21 @@ const GOLD = "#FFC93C";
 function VortexItem({
   item,
   index,
-  count,
   angle,
-  progress,
 }: {
   item: VortexMedia;
   index: number;
-  count: number;
   angle: MotionValue<number>;
-  progress: MotionValue<number>;
 }) {
   const baseAngle = index * GOLDEN_ANGLE;
-  // Etage 0 (bas, large) -> 5 (sommet, serre) : le cone du sapin.
-  const level = Math.min(Math.floor((index * LEVELS) / count), LEVELS - 1);
-  const levelY = 28 - level * 9; // vh : +28 (bas) -> -17 (haut)
-  const radius = 28 - level * 3; // vw : 28 (bas) -> 13 (haut), cone resserre
+  // Etage 0 (bas, large) -> 5 (sommet, serre), attribue en tourniquet :
+  // chaque etage reste garni meme quand les items desktopOnly (en fin de
+  // liste) sont caches sur mobile.
+  const level = index % LEVELS;
+  // Position sur la toile (svh) : base large a 160, sommet a 60, avec un
+  // decalage regulier par index pour disperser les images d'un meme etage.
+  const top = 160 - level * 20 + ((index % 3) - 1) * 5;
+  const radius = 28 - level * 3 + (index % 2) * 2; // vw : cone resserre vers le haut
 
   const depth = (a: number) =>
     (Math.cos(((baseAngle + a) * Math.PI) / 180) + 1) / 2; // 0 (fond) .. 1 (devant)
@@ -74,29 +75,31 @@ function VortexItem({
   const scale = useTransform(angle, (a) => Math.round((0.52 + depth(a) * 0.48) * 10000) / 10000);
   const opacity = useTransform(angle, (a) => Math.round((0.4 + depth(a) * 0.6) * 10000) / 10000);
   const zIndex = useTransform(angle, (a) => Math.round(depth(a) * 40));
-  // Etage + derive au scroll, replies dans la meme couche : un transform
-  // sur un conteneur parent creerait un stacking context qui isolerait les
-  // zIndex des items de celui du sapin.
-  const y = useTransform(progress, (p) => `${(levelY - 3 + p * 11).toFixed(2)}vh`);
 
   return (
-    // Couche 1 : l'etage (y + derive) et la profondeur (zIndex) entre items.
+    // Couche 1 : l'etage sur la toile (top) et la profondeur (zIndex).
     <motion.div
       className={`absolute ${item.desktopOnly ? "hidden sm:block" : ""}`}
-      style={{ y, zIndex }}
+      style={{ top: `${top}svh`, zIndex }}
     >
-      {/* Couche 2 : eclosion a l'entree en vue, sans toucher a l'etage. */}
+      {/* Couche 2 : eclosion a l'entree en vue. Les etages hauts, visibles
+          sans scroller, eclosent en premier. */}
       <motion.div
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0 }}
-        transition={{ duration: 0.8, delay: 0.15 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {/* Couche 3 : le tourbillon (x, echelle, opacite de profondeur). */}
-        <motion.figure
-          style={{ x, scale, opacity }}
-          className="relative w-[clamp(84px,16vw,200px)] aspect-[3/4] overflow-hidden shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)] bg-blue"
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0 }}
+          transition={{
+            duration: 0.8,
+            // Les etages hauts, visibles sans scroller, eclosent en premier.
+            delay: 0.15 + (LEVELS - 1 - level) * 0.1 + (index % 3) * 0.05,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         >
+          {/* Couche 3 : le tourbillon (x, echelle, opacite de profondeur). */}
+          <motion.figure
+            style={{ x, scale, opacity }}
+            className="relative w-[min(clamp(84px,16vw,200px),14svh)] aspect-[3/4] overflow-hidden shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)] bg-blue"
+          >
           {item.video ? (
             <video
               className="w-full h-full object-cover"
@@ -151,7 +154,7 @@ function ChristmasTree() {
     <motion.svg
       aria-hidden
       viewBox="0 0 200 600"
-      className="absolute left-1/2 -translate-x-1/2 bottom-[2vh] h-[66vh] sm:h-[72vh] w-auto pointer-events-none"
+      className="absolute left-1/2 -translate-x-1/2 top-[34svh] h-[165svh] w-auto pointer-events-none"
       style={{ zIndex: 20 }}
       fill="none"
       stroke="rgba(245,239,228,0.55)"
@@ -274,6 +277,9 @@ export function MediaVortex({
     target: trackRef,
     offset: ["start start", "end end"],
   });
+  // La toile (200svh) glisse vers le haut a mi-vitesse du scroll : la page
+  // descend en continu le long du sapin, sans jamais se figer.
+  const canvasY = useTransform(scrollYProgress, (p) => `${(-p * 50).toFixed(2)}%`);
 
   // Rotation : croisiere lente en continu, acceleree par la vitesse du
   // scroll (lissee par un ressort pour des relances douces).
@@ -327,47 +333,44 @@ export function MediaVortex({
   }
 
   return (
-    <section id={id} ref={trackRef} className="relative bg-blue-deep" style={{ height: "240vh" }}>
+    <section id={id} ref={trackRef} className="relative bg-blue-deep" style={{ height: "300svh" }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {/* Bande de texte en haut, hors de la zone des images */}
-        <div
-          className="absolute top-0 inset-x-0 z-50 pt-[96px] pb-5 text-center pointer-events-none bg-gradient-to-b from-blue-deep via-blue-deep/90 to-transparent"
-          style={{ paddingLeft: "var(--pad)", paddingRight: "var(--pad)" }}
-        >
-          <div className="flex justify-center">
-            <Label light>{eyebrow}</Label>
-          </div>
-          <h2
-            className="display mt-4 title-shimmer"
-            style={{ fontSize: "clamp(32px, 4vw, 60px)" }}
+        {/* La toile haute : titre, sapin et medias y vivent ensemble (meme
+            stacking context) et glissent d'un bloc pendant le scroll. */}
+        <motion.div className="absolute inset-x-0 top-0 h-[200svh]" style={{ y: canvasY }}>
+          {/* Titre en haut de la toile, hors de la zone des images */}
+          <div
+            className="absolute top-0 inset-x-0 z-50 pt-[96px] pb-5 text-center pointer-events-none"
+            style={{ paddingLeft: "var(--pad)", paddingRight: "var(--pad)" }}
           >
-            {title}
-          </h2>
-          {desc && (
-            <p className="text-[14px] font-light leading-[1.65] text-blue-pale mt-3 max-w-md mx-auto">
-              {desc}
-            </p>
-          )}
-        </div>
+            <div className="flex justify-center">
+              <Label light>{eyebrow}</Label>
+            </div>
+            <h2
+              className="display mt-4 title-shimmer"
+              style={{ fontSize: "clamp(32px, 4vw, 60px)" }}
+            >
+              {title}
+            </h2>
+            {desc && (
+              <p className="text-[14px] font-light leading-[1.65] text-blue-pale mt-3 max-w-md mx-auto">
+                {desc}
+              </p>
+            )}
+          </div>
 
-        {/* Sapin de Noel au centre : les medias du fond passent derriere,
-            ceux du premier plan devant. */}
-        <ChristmasTree />
+          {/* Sapin de Noel au centre : les medias du fond passent derriere,
+              ceux du premier plan devant. */}
+          <ChristmasTree />
 
-        {/* Le tourbillon en cone, sous la bande de texte */}
-        <div className="absolute inset-0 flex items-center justify-center" style={{ top: "16vh" }}>
-          {mounted &&
-            media.map((m, i) => (
-              <VortexItem
-                key={m.src + i}
-                item={m}
-                index={i}
-                count={media.length}
-                angle={angle}
-                progress={scrollYProgress}
-              />
-            ))}
-        </div>
+          {/* Le tourbillon en cone, reparti sur toute la hauteur de la toile */}
+          <div className="absolute inset-0 flex justify-center">
+            {mounted &&
+              media.map((m, i) => (
+                <VortexItem key={m.src + i} item={m} index={i} angle={angle} />
+              ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
