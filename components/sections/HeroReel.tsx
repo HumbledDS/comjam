@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { media } from "@/lib/media";
+import { LanzaroteCoconut } from "@/components/sections/LanzaroteCoconut";
 
 /**
  * Full-bleed hero with the actual content reel. Video auto-plays muted +
@@ -43,6 +44,9 @@ export function HeroReel() {
       <div className="absolute inset-0 bg-blue/40 pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-blue via-blue/40 to-transparent pointer-events-none" />
 
+      {/* Cocotier scintillant vers les retours d'experience */}
+      <LanzaroteCoconut />
+
       {/* Foreground */}
       <div
         className="relative h-full flex flex-col justify-end pb-28 sm:pb-32 lg:pb-36"
@@ -54,8 +58,7 @@ export function HeroReel() {
           transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-5xl"
         >
-          <div className="flex items-center gap-3 text-[10px] font-medium tracking-[3.5px] uppercase text-blue-pale/85 mb-7">
-            <span className="block w-7 h-px bg-blue-pale/60" />
+          <div className="text-[10px] font-medium tracking-[3.5px] uppercase text-blue-pale/85 mb-7">
             Agence de communication · Paris
           </div>
 
@@ -70,14 +73,13 @@ export function HeroReel() {
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <Link
               href="/services"
-              className="inline-block px-8 py-4 bg-beige text-blue text-[11px] font-medium tracking-[2.5px] uppercase transition-all hover:bg-paper hover:tracking-[3px]"
+              className="btn-shine inline-block px-8 py-4 bg-beige text-blue text-[11px] font-medium tracking-[2.5px] uppercase transition-all hover:bg-paper hover:tracking-[3px]"
             >
               En savoir plus
             </Link>
             <Link
               href="/reservation"
-              className="inline-block px-8 py-4 bg-beige text-blue text-[11px] font-medium tracking-[2.5px] uppercase transition-all hover:bg-paper hover:tracking-[3px]"
-              
+              className="btn-shine inline-block px-8 py-4 bg-beige text-blue text-[11px] font-medium tracking-[2.5px] uppercase transition-all hover:bg-paper hover:tracking-[3px]"
             >
               Réserver un shooting <span aria-hidden>→</span>
             </Link>
