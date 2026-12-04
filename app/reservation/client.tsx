@@ -17,8 +17,8 @@ import { packTable, photoSrc } from "@/lib/media";
 /**
  * Reservation en deux temps (le calendrier Google gere le creneau et
  * l'acompte), version accordeon : les packs sont de grandes rangees
- * typographiques, chacune s'ouvre au clic entre les rangees (au-dessus
- * pour le dernier pack) sur ses informations et sa table d'artiste, des
+ * typographiques, chacune s'ouvre au clic vers le bas, sous sa rangee,
+ * sur ses informations et sa table d'artiste, des
  * tirages jetes en vrac que l'on peut deplacer a la souris. Chaque
  * panneau appartient a un seul pack : son lien de reservation est
  * toujours le bon.
@@ -297,17 +297,8 @@ export function ReservationClient({ packs }: { packs: readonly Pack[] }) {
       <div>
         {packs.map((p, i) => {
           const active = p.id === open;
-          const last = i === packs.length - 1;
-          const panel = (
-            <AnimatePresence initial={false} key={`slot-${p.id}`}>
-              {active && <PackPanel pack={p} fine={fine} />}
-            </AnimatePresence>
-          );
           return (
             <div key={p.id} className="border-t border-beige-mid last:border-b">
-              {/* Le dernier pack s'ouvre au-dessus de sa rangee, les autres
-                  en dessous : le panneau reste entre les packs, en vue. */}
-              {last && panel}
               <button
                 type="button"
                 aria-expanded={active}
@@ -359,7 +350,10 @@ export function ReservationClient({ packs }: { packs: readonly Pack[] }) {
                   </span>
                 </span>
               </button>
-              {!last && panel}
+              {/* Chaque pack s'ouvre vers le bas, sous sa rangee. */}
+              <AnimatePresence initial={false}>
+                {active && <PackPanel pack={p} fine={fine} />}
+              </AnimatePresence>
             </div>
           );
         })}
